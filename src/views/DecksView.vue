@@ -1,6 +1,5 @@
 <script setup>
 import { ref, watch } from 'vue'
-
 import DeckCard from '../components/DeckCard.vue'
 import CreateDeckDialog from '../components/CreateDeckDialog.vue'
 import { userDecks } from '../composables/userDecks'
@@ -39,16 +38,12 @@ watch(
 // Make a new deck
 async function handleCreateDeck(name) {
   if (!props.currentUser) return
-
   creatingDeck.value = true
-
   const deckId = await createDeck(
     props.currentUser.uid,
     name
   )
-
   creatingDeck.value = false
-
   if (deckId) {
     createDialog.value = false
   }
@@ -59,9 +54,7 @@ async function handleDeleteDeck(deck) {
   const confirmed = window.confirm(
     `Are you sure you want to delete "${deck.name}"?`
   )
-
   if (!confirmed) return
-
   await deleteDeck(deck.id)
 }
 </script>
@@ -74,12 +67,11 @@ async function handleDeleteDeck(deck) {
         <div class="text-h4 font-weight-bold">
           My Decks
         </div>
-
         <div class="text-body-2 text-medium-emphasis mt-1">
           Make and manage your Commander decks.
         </div>
       </div>
-
+      <!-- Only show the create button when signed in -->
       <v-btn
         v-if="currentUser"
         color="accent"
@@ -90,7 +82,6 @@ async function handleDeleteDeck(deck) {
         Make Deck
       </v-btn>
     </div>
-
     <!-- SIGNED OUT STATE -->
     <v-card
       v-if="!currentUser"
@@ -102,13 +93,11 @@ async function handleDeleteDeck(deck) {
         size="52"
         color="accent"
       />
-
       <div class="text-h6 font-weight-bold mt-4">
         Sign in to manage your decks
       </div>
-
       <div class="text-body-2 text-medium-emphasis mt-2">
-        Your Commander decks will appear here once you sign in.
+        Your Commander decks will appear here when you sign in.
       </div>
     </v-card>
 
@@ -122,7 +111,6 @@ async function handleDeleteDeck(deck) {
         color="accent"
         size="42"
       />
-
       <div class="text-body-2 text-medium-emphasis mt-4">
         Loading your decks...
       </div>
@@ -151,11 +139,9 @@ async function handleDeleteDeck(deck) {
           size="56"
           color="accent"
         />
-
         <div class="text-h6 font-weight-bold mt-4">
           No decks yet
         </div>
-
         <div class="text-body-2 text-medium-emphasis mt-2">
           Start building your first Commander deck!
         </div>
@@ -171,6 +157,7 @@ async function handleDeleteDeck(deck) {
           lg="4"
           xl="3"
         >
+          <!-- Display each deck and handle its actions -->
           <DeckCard
             :deck="deck"
             @open="emit('open-deck', $event)"
@@ -179,7 +166,6 @@ async function handleDeleteDeck(deck) {
         </v-col>
       </v-row>
     </template>
-
     <!-- CREATE DECK DIALOG -->
     <CreateDeckDialog
       v-model="createDialog"

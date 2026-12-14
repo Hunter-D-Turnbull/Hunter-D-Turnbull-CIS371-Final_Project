@@ -16,7 +16,6 @@ const error = ref('')
 async function loadDecks() {
   loading.value = true
   error.value = ''
-
   try {
     publicDecks.value = await loadPublicDecks()
   } catch (err) {
@@ -26,7 +25,7 @@ async function loadDecks() {
     loading.value = false
   }
 }
-
+// Load the decks when the page first opens
 onMounted(loadDecks)
 </script>
 
@@ -37,7 +36,6 @@ onMounted(loadDecks)
       <div class="text-h4 font-weight-bold">
         Public Decks
       </div>
-
       <div class="text-body-2 text-medium-emphasis mt-1">
         Explore Commander decks shared by the ManaVault community.
       </div>
@@ -53,7 +51,6 @@ onMounted(loadDecks)
         color="accent"
         size="42"
       />
-
       <div class="text-body-2 text-medium-emphasis mt-4">
         Loading public decks...
       </div>
@@ -67,7 +64,6 @@ onMounted(loadDecks)
       class="mb-4"
     >
       {{ error }}
-
       <template #append>
         <v-btn
           variant="text"
@@ -89,11 +85,9 @@ onMounted(loadDecks)
         size="56"
         color="accent"
       />
-
       <div class="text-h6 font-weight-bold mt-4">
         No public decks yet
       </div>
-
       <div class="text-body-2 text-medium-emphasis mt-2">
         Be the first to share a Commander deck with the community!
       </div>
@@ -106,7 +100,6 @@ onMounted(loadDecks)
           {{ publicDecks.length }} publicly shared
           {{ publicDecks.length === 1 ? 'deck' : 'decks' }}
         </div>
-
         <v-btn
           variant="text"
           prepend-icon="mdi-refresh"
@@ -116,6 +109,7 @@ onMounted(loadDecks)
         </v-btn>
       </div>
 
+      <!-- Display each public deck and allow users to open it -->
       <v-row>
         <v-col
           v-for="deck in publicDecks"
@@ -127,6 +121,7 @@ onMounted(loadDecks)
         >
           <DeckCard
             :deck="deck"
+            :public-view="true"
             @open="emit('open-deck', $event)"
           />
         </v-col>

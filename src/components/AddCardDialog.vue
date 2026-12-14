@@ -50,15 +50,14 @@ function closeDialog() {
             Search the Scryfall card database
           </div>
         </div>
-
         <v-btn
           icon="mdi-close"
           variant="text"
           @click="closeDialog"
         />
       </v-card-title>
-
       <v-card-text>
+        <!-- Search for cards using their name -->
         <v-form @submit.prevent="emit('search')">
           <v-text-field
             :model-value="cardSearch"
@@ -82,7 +81,7 @@ function closeDialog() {
             </template>
           </v-text-field>
         </v-form>
-
+        <!-- Display an error if the search fails -->
         <v-alert
           v-if="searchError"
           type="error"
@@ -91,7 +90,7 @@ function closeDialog() {
         >
           {{ searchError }}
         </v-alert>
-
+        <!-- Show a loading indicator while searching Scryfall -->
         <div v-if="searching" class="text-center pa-8">
           <v-progress-circular
             indeterminate
@@ -102,7 +101,7 @@ function closeDialog() {
             Searching Scryfall...
           </div>
         </div>
-
+        <!-- Display the cards returned by the search -->
         <v-row v-else-if="searchResults.length > 0">
           <v-col
             v-for="card in searchResults"
@@ -120,7 +119,7 @@ function closeDialog() {
                 aspect-ratio="0.72"
                 cover
               />
-
+              <!-- Show a placeholder if the card has no image -->
               <div v-else class="pa-8 text-center">
                 <v-icon icon="mdi-cards" size="50" />
                 <div class="mt-2">{{ card.name }}</div>
@@ -139,6 +138,7 @@ function closeDialog() {
                   {{ card.setName }}
                 </div>
 
+                <!-- Add the selected card to the user's collection -->
                 <v-btn
                   block
                   color="accent"
@@ -154,6 +154,7 @@ function closeDialog() {
           </v-col>
         </v-row>
 
+        <!-- Show a message when no search has been made yet -->
         <div
           v-else-if="!searchError && !searching"
           class="text-center text-medium-emphasis pa-8"

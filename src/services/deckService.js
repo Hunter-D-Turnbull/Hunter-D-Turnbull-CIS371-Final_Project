@@ -8,6 +8,7 @@ import {
   query,
   where,
   serverTimestamp,
+  writeBatch,
 } from 'firebase/firestore'
 
 import { db } from '../firebase'
@@ -71,6 +72,28 @@ export async function deleteUserDeck(deckId) {
   const deckReference = doc(db, 'decks', deckId)
 
   await deleteDoc(deckReference)
+}
+
+// Delete every deck belonging to a user
+export async function deleteAllUserDecks(userId) {
+  const userDecksQuery = query(
+    decksCollection,
+    where('ownerId', '==', userId)
+  )
+
+  const snapshot = await getDocs(userDecksQuery)
+  const batchSize = 400
+
+  for (let i = 0; i < snapshot.docs.length; i += batchSize) {
+    const batch = writeBatch(db)
+    const deckBatch = snapshot.docs.slice(i, i + batchSize)
+
+    deckBatch.forEach(deckDocument => {
+      batch.delete(deckDocument.ref)
+    })
+
+    await batch.commit()
+  }
 }
 
 // Load all public decks

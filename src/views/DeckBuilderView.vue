@@ -1,6 +1,5 @@
 <script setup>
 import { ref, computed } from 'vue'
-
 import { deckBuilder } from '../composables/deckBuilder'
 import { userDecks } from '../composables/userDecks'
 import { searchScryfallCards } from '../services/scryfallService'
@@ -16,11 +15,9 @@ const emit = defineEmits([
   'back',
 ])
 
-// Deck information
 const deckName = ref(props.deck.name)
 const isPublic = ref(props.deck.isPublic || false)
 
-// Deck card management
 const {
   commander,
   cards,
@@ -37,33 +34,24 @@ const {
   validateDeck,
 } = deckBuilder(props.deck)
 
-// Saving
 const { updateDeck } = userDecks()
-
 const saving = ref(false)
 const saveMessage = ref('')
-
-// Scryfall search
 const search = ref('')
 const searchResults = ref([])
 const searching = ref(false)
 const searchError = ref('')
-
-// Commander display
 const hasCommander = computed(() => !!commander.value)
 
-// Search Scryfall
 async function handleSearch() {
   if (!search.value.trim()) {
     searchResults.value = []
     searchError.value = ''
     return
   }
-
   searching.value = true
   searchError.value = ''
   searchResults.value = []
-
   try {
     searchResults.value = await searchScryfallCards(
       search.value.trim()
@@ -77,19 +65,17 @@ async function handleSearch() {
 }
 
 // Add a card to the deck
+// Make sure the deck does not exceed the 100-card limit
 function handleAddCard(card) {
   if (totalCards.value >= 100) {
     searchError.value = 'Your deck already has 100 cards.'
     return
   }
-
   const result = addCard(card)
-
   if (!result.success) {
     searchError.value = result.reason
     return
   }
-
   searchError.value = ''
 }
 
@@ -124,42 +110,34 @@ function handleSetCommander(card) {
     existing.id === card.id ||
     existing.name?.toLowerCase() === card.name?.toLowerCase()
   )
-
   // Temporarily remove it if necessary
   if (existingCard) {
     removeCard(existingCard.id)
   }
-
   // Attempt to select the new commander
   const result = setCommander(card)
-
   if (!result.success) {
-    // Restore the card if commander selection fails
     if (existingCard) {
       cards.value.push(existingCard)
     }
-
     searchError.value = result.reason
     return
   }
-
   searchError.value = ''
 }
 
 // Increase card quantity
+// Check the deck limit before adding another copy
 function handleIncreaseQuantity(card) {
   if (totalCards.value >= 100) {
     searchError.value = 'Your deck already has 100 cards.'
     return
   }
-
   const result = increaseQuantity(card.id)
-
   if (!result.success) {
     searchError.value = result.reason
     return
   }
-
   searchError.value = ''
 }
 
@@ -170,6 +148,7 @@ function handleDecreaseQuantity(card) {
 }
 
 // Save deck changes
+// Validate the deck before updating it in Firestore
 async function handleSaveDeck() {
   if (!deckName.value.trim()) {
     saveMessage.value = 'Please enter a deck name.'
@@ -180,7 +159,6 @@ async function handleSaveDeck() {
     saveMessage.value = 'Please select a commander before saving.'
     return
   }
-
   // Validate the entire deck
   const validation = validateDeck()
 
@@ -188,20 +166,17 @@ async function handleSaveDeck() {
     saveMessage.value = validation.reason
     return
   }
-
   saving.value = true
   saveMessage.value = ''
 
   try {
     const deckData = getDeckData()
-
     const success = await updateDeck(props.deck.id, {
       name: deckName.value.trim(),
       commander: deckData.commander,
       cards: deckData.cards,
       isPublic: isPublic.value,
     })
-
     saveMessage.value = success
       ? 'Deck saved successfully!'
       : 'Unable to save your deck. Please try again.'
@@ -224,18 +199,17 @@ async function handleSaveDeck() {
           variant="text"
           @click="emit('back')"
         />
-
         <div>
           <div class="text-h5 font-weight-bold">
             Deck Editor
           </div>
-
           <div class="text-body-2 text-medium-emphasis">
             Build your Commander deck.
           </div>
         </div>
       </div>
 
+      <!-- Display the deck size and save button -->
       <div class="d-flex align-center ga-3">
         <v-chip
           :color="totalCards === 100 ? 'success' : 'accent'"
@@ -244,7 +218,6 @@ async function handleSaveDeck() {
         >
           {{ totalCards }}/100 Cards
         </v-chip>
-
         <v-btn
           color="accent"
           prepend-icon="mdi-content-save"
@@ -268,7 +241,6 @@ async function handleSaveDeck() {
             hide-details
           />
         </v-col>
-
         <v-col cols="12" md="4">
           <v-switch
             v-model="isPublic"
@@ -280,6 +252,7 @@ async function handleSaveDeck() {
         </v-col>
       </v-row>
 
+      <!-- Display messages when saving the deck -->
       <v-alert
         v-if="saveMessage"
         :type="saveMessage.includes('successfully') ? 'success' : 'error'"
@@ -297,6 +270,7 @@ async function handleSaveDeck() {
       <v-col cols="12" md="5" lg="4">
         <v-card rounded="lg" class="pa-4">
           <div class="d-flex justify-center">
+            <!-- Show the selected card image -->
             <v-img
               v-if="previewCard?.imageUrl"
               :src="previewCard.imageUrl"
@@ -307,6 +281,7 @@ async function handleSaveDeck() {
               class="rounded-lg"
             />
 
+            <!-- Show a placeholder when no card is selected -->
             <div
               v-else
               class="d-flex flex-column align-center justify-center text-medium-emphasis"
@@ -316,13 +291,13 @@ async function handleSaveDeck() {
                 icon="mdi-cards-outline"
                 size="72"
               />
-
               <div class="mt-3">
                 Preview a card.
               </div>
             </div>
           </div>
 
+          <!-- Display the selected card's name and type -->
           <div
             v-if="previewCard"
             class="text-center mt-3"
@@ -330,7 +305,6 @@ async function handleSaveDeck() {
             <div class="font-weight-bold">
               {{ previewCard.name }}
             </div>
-
             <div class="text-body-2 text-medium-emphasis">
               {{ previewCard.type }}
             </div>
@@ -346,7 +320,7 @@ async function handleSaveDeck() {
             <div class="text-h6 font-weight-bold">
               Commander
             </div>
-
+            <!-- Show whether or not a commander has been selected -->
             <v-chip
               size="small"
               :color="hasCommander ? 'success' : 'default'"
@@ -356,6 +330,7 @@ async function handleSaveDeck() {
             </v-chip>
           </div>
 
+          <!-- Display the selected commander -->
           <div
             v-if="commander"
             class="d-flex align-center justify-space-between ga-3"
@@ -365,12 +340,11 @@ async function handleSaveDeck() {
               <div class="font-weight-bold">
                 {{ commander.name }}
               </div>
-
               <div class="text-body-2 text-medium-emphasis">
                 {{ commander.type }}
               </div>
             </div>
-
+            <!-- Remove the current commander -->
             <v-btn
               icon="mdi-close"
               color="error"
@@ -380,7 +354,7 @@ async function handleSaveDeck() {
               @click="commander = null; selectPreview(null)"
             />
           </div>
-
+          <!-- Prompt the user to select a commander -->
           <div
             v-else
             class="text-body-2 text-medium-emphasis"
@@ -394,7 +368,7 @@ async function handleSaveDeck() {
           <div class="text-h6 font-weight-bold mb-3">
             Add Cards
           </div>
-
+          <!-- Search for cards using Scryfall -->
           <div class="d-flex ga-2">
             <v-text-field
               v-model="search"
@@ -406,7 +380,6 @@ async function handleSaveDeck() {
               hide-details
               @keyup.enter="handleSearch"
             />
-
             <v-btn
               color="accent"
               variant="flat"
@@ -417,7 +390,7 @@ async function handleSaveDeck() {
               Search
             </v-btn>
           </div>
-
+          <!-- Display search errors -->
           <v-alert
             v-if="searchError"
             type="error"
@@ -427,7 +400,7 @@ async function handleSaveDeck() {
           >
             {{ searchError }}
           </v-alert>
-
+          <!-- Display cards returned by the search -->
           <div
             v-if="searchResults.length"
             class="mt-4"
@@ -435,7 +408,6 @@ async function handleSaveDeck() {
             <div class="text-body-2 text-medium-emphasis mb-2">
               Search Results
             </div>
-
             <v-list
               bg-color="transparent"
               class="pa-0"
@@ -451,11 +423,11 @@ async function handleSaveDeck() {
                     {{ card.name }}
                   </div>
                 </template>
-
                 <template #subtitle>
                   {{ card.type }}
                 </template>
 
+                <!-- Buttons for selecting a commander or adding a card -->
                 <template #append>
                   <div class="d-flex ga-1">
                     <v-btn
@@ -467,7 +439,6 @@ async function handleSaveDeck() {
                       title="Set as commander"
                       @click.stop="handleSetCommander(card)"
                     />
-
                     <v-btn
                       icon="mdi-plus"
                       size="small"
@@ -490,12 +461,11 @@ async function handleSaveDeck() {
             <div class="text-h6 font-weight-bold">
               Deck List
             </div>
-
             <div class="text-body-2 text-medium-emphasis">
               {{ cards.length }} unique cards
             </div>
           </div>
-
+          <!-- Show a message when the deck has no cards -->
           <div
             v-if="totalCards === 0"
             class="text-center text-medium-emphasis py-8"
@@ -504,12 +474,11 @@ async function handleSaveDeck() {
               icon="mdi-cards-outline"
               size="48"
             />
-
             <div class="mt-3">
               Deck is empty. Search for cards to get started!
             </div>
           </div>
-
+          <!-- Display the deck grouped by card type -->
           <div
             v-for="(groupCards, groupName) in groupedCards"
             :key="groupName"
@@ -521,9 +490,8 @@ async function handleSaveDeck() {
                 ({{ groupCards.length }})
               </span>
             </div>
-
             <v-divider class="mb-2" />
-
+            <!-- Show each card with its quantity and buttons -->
             <div
               v-for="card in groupCards"
               :key="card.id"
@@ -535,12 +503,12 @@ async function handleSaveDeck() {
                 <span class="text-body-2 font-weight-bold">
                   {{ card.quantity || 1 }}x
                 </span>
-
                 <span class="text-body-2">
                   {{ card.name }}
                 </span>
               </div>
 
+              <!-- Hide quantity controls for the commander -->
               <div
                 v-if="groupName !== 'Commander'"
                 class="d-flex align-center ga-1"
@@ -552,7 +520,6 @@ async function handleSaveDeck() {
                   aria-label="Decrease quantity"
                   @click.stop="handleDecreaseQuantity(card)"
                 />
-
                 <v-btn
                   icon="mdi-plus"
                   size="x-small"
@@ -561,7 +528,6 @@ async function handleSaveDeck() {
                   :disabled="totalCards >= 100"
                   @click.stop="handleIncreaseQuantity(card)"
                 />
-
                 <v-btn
                   icon="mdi-delete-outline"
                   size="x-small"
@@ -580,13 +546,13 @@ async function handleSaveDeck() {
 </template>
 
 <style scoped>
+/* Style the deck list rows and add a hover effect */
 .deck-list-row {
   padding-left: 8px;
   padding-right: 4px;
   cursor: pointer;
   transition: background-color 0.15s ease;
 }
-
 .deck-list-row:hover {
   background-color: rgba(255, 255, 255, 0.05);
 }

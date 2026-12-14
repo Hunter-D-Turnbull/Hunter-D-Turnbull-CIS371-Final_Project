@@ -38,14 +38,11 @@ export function userDecks() {
       decksError.value = 'Please enter a deck name.'
       return null
     }
-
     decksError.value = ''
 
     try {
       const deckId = await saveUserDeck(userId, name)
-
       await loadDecks(userId)
-
       return deckId
     } catch (error) {
       console.error('Error creating deck:', error)
@@ -57,7 +54,6 @@ export function userDecks() {
   // Update a deck
   async function updateDeck(deckId, updates) {
     decksError.value = ''
-
     try {
       await saveDeckChanges(deckId, updates)
 
@@ -66,7 +62,6 @@ export function userDecks() {
           ? { ...deck, ...updates }
           : deck
       )
-
       return true
     } catch (error) {
       console.error('Error updating deck:', error)
@@ -78,14 +73,12 @@ export function userDecks() {
   // Delete a deck
   async function deleteDeck(deckId) {
     decksError.value = ''
-
     try {
       await removeUserDeck(deckId)
 
       decks.value = decks.value.filter(
         deck => deck.id !== deckId
       )
-
       return true
     } catch (error) {
       console.error('Error deleting deck:', error)

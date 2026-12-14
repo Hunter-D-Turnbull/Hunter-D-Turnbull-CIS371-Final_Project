@@ -1,3 +1,4 @@
+
 import { ref } from 'vue'
 
 import { searchScryfallCards } from '../services/scryfallService'
@@ -8,17 +9,17 @@ export function cardSearch() {
   const searching = ref(false)
   const searchError = ref('')
 
+  // Search Scryfall for cards matching name
   async function searchScryfall() {
     if (!cardSearch.value.trim()) {
       searchError.value = 'Please enter a card name.'
       return
     }
-
     searching.value = true
     searchError.value = ''
     searchResults.value = []
-
     try {
+      // Get the matching cards from the Scryfall
       searchResults.value = await searchScryfallCards(cardSearch.value)
     } catch (error) {
       searchError.value = error.message

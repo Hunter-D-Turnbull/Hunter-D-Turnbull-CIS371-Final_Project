@@ -27,6 +27,7 @@ const emit = defineEmits([
 </script>
 
 <template>
+  <!-- Collection page heading -->
   <div class="mb-6">
     <div class="text-h4 font-weight-bold mb-2">
       My Collection
@@ -35,7 +36,7 @@ const emit = defineEmits([
       Manage and browse the cards you own.
     </div>
   </div>
-
+  <!-- Main collection card -->
   <v-card rounded="lg" class="pa-5 mb-6">
     <div class="d-flex flex-wrap align-center justify-space-between ga-3 mb-4">
       <div>
@@ -46,7 +47,7 @@ const emit = defineEmits([
           {{ totalCards }} total cards · {{ cards.length }} unique cards
         </div>
       </div>
-
+      <!-- Button to open the add-card dialog -->
       <v-btn
         color="accent"
         variant="flat"
@@ -56,7 +57,7 @@ const emit = defineEmits([
         Add Card
       </v-btn>
     </div>
-
+    <!-- Search field for filtering the collection -->
     <v-text-field
       :model-value="search"
       @update:model-value="emit('update:search', $event)"
@@ -68,7 +69,7 @@ const emit = defineEmits([
       clearable
       class="mb-5"
     />
-
+    <!-- Display the cards that match the search -->
     <v-row justify="center" align="start">
       <v-col
         v-for="card in filteredCards"
@@ -87,18 +88,16 @@ const emit = defineEmits([
             aspect-ratio="0.72"
             cover
           />
-
           <v-card-text>
             <div class="font-weight-bold">
               {{ card.name }}
             </div>
-
             <div class="d-flex justify-space-between align-center mt-3">
               <span class="text-caption text-medium-emphasis">
                 {{ card.set }}
               </span>
             </div>
-
+            <!-- Buttons for changing how many copies are owned -->
             <div class="d-flex align-center justify-center ga-3 mt-3">
               <v-btn
                 icon="mdi-minus"
@@ -109,11 +108,9 @@ const emit = defineEmits([
                 aria-label="Remove one copy"
                 @click="emit('remove-card', card.id)"
               />
-
               <span class="font-weight-bold text-body-1">
                 {{ card.quantity ?? 1 }} owned
               </span>
-
               <v-btn
                 icon="mdi-plus"
                 size="small"
@@ -126,7 +123,7 @@ const emit = defineEmits([
           </v-card-text>
         </v-card>
       </v-col>
-
+      <!-- Message shown when no cards match the search or the collection is empty -->
       <v-col v-if="filteredCards.length === 0" cols="12">
         <div class="text-center text-medium-emphasis pa-8">
           <v-icon

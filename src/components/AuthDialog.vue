@@ -45,14 +45,13 @@ const emit = defineEmits([
       <v-card-title class="text-h5 font-weight-bold text-center">
         {{ isRegistering ? 'Create Your Account' : 'Welcome Back' }}
       </v-card-title>
-
       <v-card-subtitle class="text-center mb-4">
         {{ isRegistering
           ? 'Join ManaVault and start building your collection.'
           : 'Sign in to access your ManaVault collection.' }}
       </v-card-subtitle>
-
       <v-card-text>
+        <!-- Form for entering account information -->
         <v-form @submit.prevent="emit('submit')">
           <v-text-field
             :model-value="email"
@@ -64,7 +63,6 @@ const emit = defineEmits([
             class="mb-2"
             @update:model-value="emit('update:email', $event)"
           />
-
           <v-text-field
             :model-value="password"
             label="Password"
@@ -75,7 +73,7 @@ const emit = defineEmits([
             @update:model-value="emit('update:password', $event)"
             @keyup.enter="emit('submit')"
           />
-
+          <!-- Display an error if authentication fails -->
           <v-alert
             v-if="authError"
             type="error"
@@ -84,7 +82,6 @@ const emit = defineEmits([
           >
             {{ authError }}
           </v-alert>
-
           <v-btn
             block
             color="accent"
@@ -97,14 +94,13 @@ const emit = defineEmits([
             {{ isRegistering ? 'Create Account' : 'Sign In' }}
           </v-btn>
         </v-form>
-
+        <!-- Allow users to switch between registering and signing in -->
         <div class="text-center mt-5">
           <span class="text-medium-emphasis">
             {{ isRegistering
               ? 'Already have an account?'
               : "Don't have an account?" }}
           </span>
-
           <v-btn
             variant="text"
             color="secondary"
@@ -114,7 +110,6 @@ const emit = defineEmits([
           </v-btn>
         </div>
       </v-card-text>
-
       <v-card-actions>
         <v-spacer />
         <v-btn

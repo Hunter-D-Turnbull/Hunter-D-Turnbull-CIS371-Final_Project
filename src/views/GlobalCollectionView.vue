@@ -21,15 +21,12 @@ const filteredCards = computed(() => {
   const cards = props.globalCardStats.filter(card =>
     card.name.toLowerCase().includes(search.value.toLowerCase())
   )
-
   if (sortBy.value === 'most-owned') {
     return cards.sort((a, b) => b.ownerCount - a.ownerCount)
   }
-
   if (sortBy.value === 'least-owned') {
     return cards.sort((a, b) => a.ownerCount - b.ownerCount)
   }
-
   return cards.sort((a, b) => a.name.localeCompare(b.name))
 })
 </script>
@@ -41,7 +38,6 @@ const filteredCards = computed(() => {
       <div class="text-h4 font-weight-bold">
         Global Collection
       </div>
-
       <div class="text-body-2 text-medium-emphasis mt-1">
         Explore the cards owned by the ManaVault community.
       </div>
@@ -62,7 +58,6 @@ const filteredCards = computed(() => {
             clearable
           />
         </v-col>
-
         <v-col cols="12" md="4">
           <v-select
             v-model="sortBy"
@@ -102,12 +97,10 @@ const filteredCards = computed(() => {
             aspect-ratio="0.72"
             contain
           />
-
           <v-card-text class="pa-3">
             <div class="font-weight-bold">
               {{ card.name }}
             </div>
-
             <div class="text-caption text-medium-emphasis mt-2">
               {{ card.ownerCount }}
               {{ card.ownerCount === 1 ? 'owner' : 'owners' }}
@@ -128,11 +121,9 @@ const filteredCards = computed(() => {
         size="48"
         color="secondary"
       />
-
       <div class="text-h6 mt-3">
         No cards found
       </div>
-
       <div class="text-body-2 text-medium-emphasis mt-1">
         Try another search or add cards to your collection.
       </div>

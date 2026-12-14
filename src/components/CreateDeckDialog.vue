@@ -34,14 +34,14 @@ function closeDialog() {
   emit('update:modelValue', false)
 }
 
+// Check the name before creating the deck
 function createDeck() {
   const name = deckName.value.trim()
-
+  // Make sure the user entered a name
   if (!name) {
     error.value = 'Please enter a deck name.'
     return
   }
-
   emit('create', name)
 }
 </script>
@@ -56,12 +56,11 @@ function createDeck() {
       <v-card-title class="text-h5 font-weight-bold">
         Create New Deck
       </v-card-title>
-
       <v-card-text>
         <div class="text-medium-emphasis mb-4">
           Give your new Commander deck a name.
         </div>
-
+        <!-- Field for entering the new deck's name -->
         <v-text-field
           v-model="deckName"
           label="Deck Name"
@@ -73,10 +72,8 @@ function createDeck() {
           @keyup.enter="createDeck"
         />
       </v-card-text>
-
       <v-card-actions>
         <v-spacer />
-
         <v-btn
           variant="text"
           :disabled="loading"
@@ -84,7 +81,6 @@ function createDeck() {
         >
           Cancel
         </v-btn>
-
         <v-btn
           color="accent"
           variant="flat"

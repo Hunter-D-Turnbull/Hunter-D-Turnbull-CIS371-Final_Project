@@ -13,11 +13,11 @@ defineProps({
     default: () => [],
   },
 })
-
 const emit = defineEmits(['open-global'])
 </script>
 
 <template>
+  <!-- Dashboard welcome message -->
   <div class="mb-6">
     <div class="text-h4 font-weight-bold mb-2">
       Welcome to ManaVault
@@ -27,6 +27,7 @@ const emit = defineEmits(['open-global'])
     </div>
   </div>
 
+  <!-- Display the user's collection stats -->
   <v-row class="mb-4">
     <v-col cols="12" sm="6" md="4">
       <v-card class="stat-card pa-5" rounded="lg">
@@ -39,11 +40,10 @@ const emit = defineEmits(['open-global'])
               {{ totalCards }}
             </div>
           </div>
-          <v-icon icon="mdi-cards" size="38" color="accent" />
+          <v-icon icon="mdi-cards" size="38" color="secondary" />
         </div>
       </v-card>
     </v-col>
-
     <v-col cols="12" sm="6" md="4">
       <v-card class="stat-card pa-5" rounded="lg">
         <div class="d-flex justify-space-between">
@@ -59,7 +59,6 @@ const emit = defineEmits(['open-global'])
         </div>
       </v-card>
     </v-col>
-
     <v-col cols="12" sm="6" md="4">
       <v-card class="stat-card pa-5" rounded="lg">
         <div class="d-flex justify-space-between">
@@ -86,19 +85,10 @@ const emit = defineEmits(['open-global'])
           The most popular cards across the community
         </div>
       </div>
-
-      <v-btn
-        color="accent"
-        variant="tonal"
-        @click="emit('open-global')"
-      >
-        <v-icon start icon="mdi-earth" />
-        Global Collection
-      </v-btn>
     </div>
-
     <v-divider class="mb-4" />
 
+    <!-- Show the 12 most-owned cards -->
     <v-row v-if="globalCardStats.length > 0">
       <v-col
         v-for="(card, index) in globalCardStats.slice(0, 12)"
@@ -117,16 +107,13 @@ const emit = defineEmits(['open-global'])
             aspect-ratio="0.72"
             contain
           />
-
           <v-card-text class="pa-3">
             <div class="text-caption text-medium-emphasis mb-1">
               #{{ index + 1 }} Most Owned
             </div>
-
             <div class="font-weight-bold">
               {{ card.name }}
             </div>
-
             <div class="text-caption text-medium-emphasis mt-2">
               {{ card.ownerCount }}
               {{ card.ownerCount === 1 ? 'owner' : 'owners' }}
@@ -135,7 +122,7 @@ const emit = defineEmits(['open-global'])
         </v-card>
       </v-col>
     </v-row>
-
+    <!-- Show a message when there are no community stats yet -->
     <div v-else class="text-center text-medium-emphasis pa-8">
       <v-icon
         icon="mdi-chart-box-outline"
@@ -143,11 +130,10 @@ const emit = defineEmits(['open-global'])
         color="secondary"
       />
       <div class="text-h6 mt-3">
-        No community statistics yet
+        No community stats yet
       </div>
       <div class="text-body-2 mt-1">
-        Add cards to your collection to start building
-        ManaVault's global statistics.
+        Add cards to your collection to start building ManaVault's global statistics.
       </div>
     </div>
   </v-card>

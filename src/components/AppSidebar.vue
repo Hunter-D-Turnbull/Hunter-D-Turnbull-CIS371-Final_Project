@@ -25,12 +25,10 @@ const emit = defineEmits([
   'navigate',
 ])
 
-// Show only public pages when signed out
 const visibleNavigation = computed(() => {
   if (props.currentUser) {
     return props.navigation
   }
-
   return props.navigation.filter(item =>
     ['dashboard', 'global', 'public'].includes(item.value)
   )
@@ -44,6 +42,7 @@ const visibleNavigation = computed(() => {
     width="250"
     color="#211B2A"
   >
+    <!-- Display the ManaVault logo and app name -->
     <div class="pa-5">
       <div class="d-flex align-center ga-3">
         <img
@@ -51,7 +50,6 @@ const visibleNavigation = computed(() => {
           alt="ManaVault logo"
           class="brand-logo"
         />
-
         <div>
           <div class="text-h6 font-weight-bold">ManaVault</div>
           <div class="text-caption text-medium-emphasis">
@@ -62,7 +60,7 @@ const visibleNavigation = computed(() => {
     </div>
 
     <v-divider class="mb-3" />
-
+    <!-- Display the navigation options available to the user -->
     <v-list nav class="px-3" bg-color="transparent">
       <v-list-item
         v-for="item in visibleNavigation"
@@ -76,7 +74,7 @@ const visibleNavigation = computed(() => {
         @click="emit('navigate', item.value)"
       />
     </v-list>
-
+    <!-- Show the account information at the bottom of the sidebar -->
     <template #append>
       <v-divider />
       <div class="pa-4">
@@ -84,12 +82,10 @@ const visibleNavigation = computed(() => {
           <v-avatar color="#30263D" size="38">
             <v-icon icon="mdi-account" />
           </v-avatar>
-
           <div class="flex-grow-1 overflow-hidden">
             <div class="text-body-2 font-weight-bold">
               {{ currentUser?.email?.split('@')[0] || 'Guest Player' }}
             </div>
-
             <div class="text-caption text-medium-emphasis">
               {{ currentUser ? 'Signed in' : 'Not signed in' }}
             </div>

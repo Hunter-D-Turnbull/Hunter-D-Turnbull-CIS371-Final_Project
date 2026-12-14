@@ -9,13 +9,11 @@ import {
 
 export function userCollection() {
   const cards = ref([])
-
   // Load a user's collection
   async function loadCollection(userId) {
     try {
       cards.value = await loadUserCollection(userId)
-
-      // Register existing cards in global statistics
+      // Register existing cards in global stats
       await syncUserCollectionStats(userId)
     } catch (error) {
       console.error('Error loading collection:', error)
@@ -26,11 +24,9 @@ export function userCollection() {
   async function addCardToCollection(userId, card) {
     try {
       await saveCardToCollection(userId, card)
-
       const existingCard = cards.value.find(
         existingCard => existingCard.id === card.id
       )
-
       if (existingCard) {
         existingCard.quantity = (existingCard.quantity ?? 1) + 1
       } else {
@@ -39,7 +35,6 @@ export function userCollection() {
           quantity: 1,
         })
       }
-
       return true
     } catch (error) {
       console.error('Error saving card:', error)
@@ -60,7 +55,6 @@ export function userCollection() {
             }
           : existingCard
       )
-
       return true
     } catch (error) {
       console.error('Error increasing card quantity:', error)
@@ -75,7 +69,6 @@ export function userCollection() {
         userId,
         cardId
       )
-
       if (newQuantity === 0) {
         cards.value = cards.value.filter(
           card => card.id !== cardId
@@ -87,7 +80,6 @@ export function userCollection() {
             : card
         )
       }
-
       return true
     } catch (error) {
       console.error('Error removing card:', error)

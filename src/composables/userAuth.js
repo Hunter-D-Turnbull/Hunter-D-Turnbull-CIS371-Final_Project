@@ -17,7 +17,7 @@ export function userAuth() {
   const currentUser = ref(null)
 
   let unsubscribeAuth = null
-
+  
   function openAuthDialog(register = false) {
     isRegistering.value = register
     authError.value = ''
@@ -25,17 +25,17 @@ export function userAuth() {
     password.value = ''
     authDialog.value = true
   }
-
+  // Handle both account registration and login
   async function handleAuthentication() {
+    // Make sure the user entered both an email and password
     if (!email.value.trim() || !password.value) {
       authError.value = 'Please enter your email and password.'
       return
     }
-
     authLoading.value = true
     authError.value = ''
-
     try {
+      // Register a new account or log in to an existing one
       if (isRegistering.value) {
         await registerUser(
           email.value.trim(),
@@ -47,11 +47,12 @@ export function userAuth() {
           password.value
         )
       }
-
+      // Close the dialog and clear the input fields
       authDialog.value = false
       email.value = ''
       password.value = ''
     } catch (error) {
+      // Show the error message
       switch (error.code) {
         case 'auth/email-already-in-use':
           authError.value = 'An account already exists with this email.'
@@ -73,6 +74,7 @@ export function userAuth() {
     }
   }
 
+  // Sign out the currently logged-in user
   async function handleSignOut() {
     try {
       await logoutUser()
@@ -80,11 +82,11 @@ export function userAuth() {
       console.error('Error signing out:', error)
     }
   }
-
+  // Listen for changes to the user's authentication status
   function startAuthListener(callback) {
     unsubscribeAuth = subscribeToAuthChanges(async user => {
       currentUser.value = user
-
+      // Run the callback when the authentication status changes
       if (callback) {
         await callback(user)
       }

@@ -12,7 +12,6 @@ const emit = defineEmits([
   'back',
 ])
 
-// Calculate total cards including the commander
 const totalCards = computed(() => {
   const regularCards = (props.deck.cards || []).reduce(
     (total, card) => total + (card.quantity || 1),
@@ -22,7 +21,6 @@ const totalCards = computed(() => {
   return regularCards + (props.deck.commander ? 1 : 0)
 })
 
-// Currently previewed card
 const previewCard = ref(
   props.deck.commander || props.deck.cards?.[0] || null
 )
@@ -43,10 +41,8 @@ function getCardCategory(card) {
   return 'Other'
 }
 
-// Group the decklist by card type
 const groupedCards = computed(() => {
   const groups = {}
-
   const categories = [
     'Creatures',
     'Planeswalkers',
@@ -58,18 +54,17 @@ const groupedCards = computed(() => {
     'Lands',
     'Other',
   ]
-
+  // Create an empty group for each card category
   categories.forEach(category => {
     groups[category] = []
   })
-
+  // Add each card to its matching category
   ;(props.deck.cards || []).forEach(card => {
     const category = getCardCategory(card)
     groups[category].push(card)
   })
-
   const populatedGroups = {}
-
+  // Only keep categories that contain cards
   categories.forEach(category => {
     if (groups[category].length > 0) {
       populatedGroups[category] = groups[category]
@@ -79,7 +74,6 @@ const groupedCards = computed(() => {
   return populatedGroups
 })
 
-// Preview a card
 function selectPreview(card) {
   previewCard.value = card
 }
@@ -96,18 +90,15 @@ function selectPreview(card) {
           aria-label="Back to public decks"
           @click="emit('back')"
         />
-
         <div>
           <div class="text-h5 font-weight-bold">
             {{ deck.name }}
           </div>
-
           <div class="text-body-2 text-medium-emphasis">
             Public Commander Deck
           </div>
         </div>
       </div>
-
       <v-chip
         color="accent"
         variant="tonal"
@@ -132,7 +123,6 @@ function selectPreview(card) {
               contain
               class="rounded-lg"
             />
-
             <div
               v-else
               class="d-flex flex-column align-center justify-center text-medium-emphasis"
@@ -142,13 +132,13 @@ function selectPreview(card) {
                 icon="mdi-cards-outline"
                 size="72"
               />
-
               <div class="mt-3">
                 Select a card to preview.
               </div>
             </div>
           </div>
 
+          <!-- Show the name and type of the selected preview card -->
           <div
             v-if="previewCard"
             class="text-center mt-3"
@@ -156,7 +146,6 @@ function selectPreview(card) {
             <div class="font-weight-bold">
               {{ previewCard.name }}
             </div>
-
             <div class="text-body-2 text-medium-emphasis">
               {{ previewCard.type }}
             </div>
@@ -172,6 +161,7 @@ function selectPreview(card) {
             Commander
           </div>
 
+          <!-- Preview the commander when it is selected -->
           <div
             v-if="deck.commander"
             class="d-flex align-center ga-3 py-2 rounded-lg deck-list-row"
@@ -181,12 +171,10 @@ function selectPreview(card) {
             <span class="text-body-2 font-weight-bold">
               1x
             </span>
-
             <span class="text-body-2">
               {{ deck.commander.name }}
             </span>
           </div>
-
           <div
             v-else
             class="text-body-2 text-medium-emphasis"
@@ -201,12 +189,10 @@ function selectPreview(card) {
             <div class="text-h6 font-weight-bold">
               Deck List
             </div>
-
             <div class="text-body-2 text-medium-emphasis">
               {{ deck.cards?.length || 0 }} unique cards
             </div>
           </div>
-
           <div
             v-if="totalCards === 0"
             class="text-center text-medium-emphasis py-8"
@@ -215,12 +201,12 @@ function selectPreview(card) {
               icon="mdi-cards-outline"
               size="48"
             />
-
             <div class="mt-3">
               This deck is empty.
             </div>
           </div>
 
+          <!-- Display cards grouped by their type -->
           <div
             v-for="(groupCards, groupName) in groupedCards"
             :key="groupName"
@@ -232,9 +218,9 @@ function selectPreview(card) {
                 ({{ groupCards.length }})
               </span>
             </div>
-
             <v-divider class="mb-2" />
 
+            <!-- Preview a card when its row is hovered or clicked -->
             <div
               v-for="card in groupCards"
               :key="card.id"
@@ -246,7 +232,6 @@ function selectPreview(card) {
                 <span class="text-body-2 font-weight-bold">
                   {{ card.quantity || 1 }}x
                 </span>
-
                 <span class="text-body-2">
                   {{ card.name }}
                 </span>
@@ -266,7 +251,6 @@ function selectPreview(card) {
   cursor: pointer;
   transition: background-color 0.15s ease;
 }
-
 .deck-list-row:hover {
   background-color: rgba(255, 255, 255, 0.05);
 }
