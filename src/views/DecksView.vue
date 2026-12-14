@@ -137,7 +137,7 @@ async function handleDeleteDeck(deck) {
         <v-icon
           icon="mdi-cards-outline"
           size="56"
-          color="accent"
+          color="secondary"
         />
         <div class="text-h6 font-weight-bold mt-4">
           No decks yet
