@@ -7,9 +7,6 @@ import Vuetify, { transformAssetUrls } from 'vite-plugin-vuetify'
 // https://vitejs.dev/config/
 export default defineConfig({
   base: '/Hunter-D-Turnbull-CIS371-Final_Project/',
-  build: {
-    outDir: 'docs',
-  },
   plugins: [
     Vue({
       template: { transformAssetUrls },
