@@ -1,6 +1,6 @@
 # ManaVault – MTG Collection Manager
 
-ManaVault is a web application that allows users to manage their MTG card collections and build Commander decks. Users can also explore global collection statistics and view decks shared by other members of the community.
+ManaVault is a web application that allows users to manage their MTG card collections and build Commander decks. Users can also explore global collection statistics and view decks shared by other members of the community. The website itself can be accessed at [https://hunter-d-turnbull.github.io/Hunter-D-Turnbull-CIS371-Final_Project/](https://hunter-d-turnbull.github.io/Hunter-D-Turnbull-CIS371-Final_Project/)
 
 ## Features
 
